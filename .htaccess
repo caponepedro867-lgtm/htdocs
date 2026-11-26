@@ -1,0 +1,17 @@
+# Chikita Mosha - protección para despliegue público
+
+# Bloquear archivos de configuración, dependencias y documentación/respaldos.
+<FilesMatch "^(configuracion_servidor\.php|configuracion_whatsapp\.php|conexion\.php|composer\.json|composer\.lock|probar_conexion\.php|.*\.(sql|md|pdf|xlsx))$">
+    Require all denied
+</FilesMatch>
+
+# Evitar listados de directorios.
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+
+# Bloquear carpetas que no deben ser públicas si llegaran a subirse.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(database|tests)(/.*)?$ - [F,L]
+</IfModule>
